@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairosからのご提案｜zei119.co.jp LP 文章・画像リニューアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3EA;
+    --paper-dark:#EFE8D8;
+    --ink:#1F2B38;
+    --ink-soft:#4A5A68;
+    --red:#C0392B;
+    --red-soft:#E07A5F;
+    --gold:#AD8A4D;
+    --line:#D9CFB8;
+    --font-mincho:'Shippori Mincho', serif;
+    --font-sans:'Noto Sans JP', sans-serif;
+    --font-pen:'Yomogi', cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    letter-spacing:0.02em;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* 紙の質感 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(173,138,77,0.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(192,57,43,0.03) 0, transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header.topbar{
+    position:relative;
+    z-index:10;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  header.topbar .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:var(--font-mincho);
+    font-weight:800;
+    font-size:1.3rem;
+    letter-spacing:0.12em;
+    color:var(--ink);
+  }
+  .logo span{color:var(--red);}
+  .topbar-sub{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    letter-spacing:0.08em;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    z-index:1;
+    padding:90px 0 70px;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;}
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    color:var(--red);
+    font-weight:700;
+    margin-bottom:28px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--red);
+    display:inline-block;
+  }
+  .hero h1{
+    font-family:var(--font-mincho);
+    font-weight:800;
+    font-size:clamp(2.1rem, 5.2vw, 3.6rem);
+    line-height:1.5;
+    color:var(--ink);
+    margin-bottom:10px;
+  }
+  .hero h1 .mark{
+    position:relative;
+    display:inline-block;
+  }
+  .hero h1 .mark::after{
+    content:"";
+    position:absolute;
+    left:-4px;right:-4px;
+    bottom:6px;
+    height:0.5em;
+    background:rgba(192,57,43,0.16);
+    z-index:-1;
+    transform:skew(-4deg);
+  }
+  .hero-sub{
+    margin-top:24px;
+    font-size:1rem;
+    color:var(--ink-soft);
+    max-width:560px;
+  }
+  .hero-sub strong{color:var(--ink);font-weight:700;}
+
+  /* 校正カード */
+  .proof-card{
+    margin-top:56px;
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px 32px;
+    max-width:620px;
+    box-shadow:0 18px 40px -20px rgba(31,43,56,0.25), 6px 6px 0 var(--paper-dark);
+    transform:rotate(-0.6deg);
+    position:relative;
+  }
+  .proof-card::before{
+    content:"原稿サンプル";
+    position:absolute;
+    top:-13px;left:28px;
+    background:var(--ink);
+    color:var(--paper);
+    font-size:0.68rem;
+    padding:4px 12px;
+    letter-spacing:0.1em;
+  }
+  .proof-line{
+    font-size:0.98rem;
+    color:#555;
+    margin-bottom:14px;
+  }
+  .proof-line .strike{
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    text-decoration-thickness:2px;
+    color:#9a9a9a;
+  }
+  .proof-line .fix{
+    font-family:var(--font-pen);
+    color:var(--red);
+    font-size:1.08rem;
+    margin-left:6px;
+  }
+  .proof-line .insert{
+    font-family:var(--font-pen);
+    color:var(--gold);
+    font-size:1.02rem;
+  }
+  .proof-note{
+    font-family:var(--font-pen);
+    color:var(--red);
+    font-size:0.95rem;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .proof-note::before{content:"→";}
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    position:relative;
+    z-index:1;
+    padding:84px 0;
+  }
+  .section-head{
+    margin-bottom:52px;
+  }
+  .section-tag{
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-family:var(--font-mincho);
+    font-weight:700;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    color:var(--ink);
+  }
+
+  /* ===== 理解セクション ===== */
+  .understand{
+    background:var(--paper-dark);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .understand-lead{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+  }
+  .understand-lead .url{
+    display:inline-block;
+    margin-top:14px;
+    font-size:0.85rem;
+    padding:6px 12px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink);
+    word-break:break-all;
+  }
+  .sticky-notes{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .note{
+    background:#FFF9E6;
+    border:1px solid #E8D98A;
+    padding:18px 20px;
+    font-size:0.92rem;
+    color:#4a4228;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.05);
+    position:relative;
+  }
+  .note::before{
+    content:attr(data-num);
+    font-family:var(--font-mincho);
+    font-weight:800;
+    color:var(--red);
+    margin-right:8px;
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .value-card{
+    background:#fffdf8;
+    border:1px solid var(--line);
+    padding:30px 24px;
+    border-radius:4px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    position:relative;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 30px -18px rgba(31,43,56,0.3);
+  }
+  .value-num{
+    font-family:var(--font-mincho);
+    font-size:1.8rem;
+    color:var(--red-soft);
+    opacity:0.6;
+    margin-bottom:12px;
+  }
+  .value-card h3{
+    font-family:var(--font-mincho);
+    font-size:1.08rem;
+    margin-bottom:12px;
+    color:var(--ink);
+  }
+  .value-card p{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+  }
+
+  /* ===== FLOW ===== */
+  .flow{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .flow .section-tag{color:var(--red-soft);}
+  .flow .section-title{color:var(--paper);}
+  .flow-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    counter-reset:step;
+    margin-top:20px;
+  }
+  .flow-item{
+    display:grid;
+    grid-template-columns:72px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-bottom:1px solid rgba(247,243,234,0.12);
+  }
+  .flow-item:last-child{border-bottom:none;}
+  .flow-step{
+    counter-increment:step;
+    font-family:var(--font-mincho);
+    font-size:1.9rem;
+    color:var(--red-soft);
+    opacity:0.8;
+  }
+  .flow-step::before{
+    content: counter(step, decimal-leading-zero);
+  }
+  .flow-body h4{
+    font-family:var(--font-mincho);
+    font-size:1.08rem;
+    margin-bottom:6px;
+    color:var(--paper);
+  }
+  .flow-body p{
+    font-size:0.88rem;
+    color:#C9CFD6;
+    max-width:600px;
+  }
+  .flow-foot{
+    margin-top:30px;
+    font-size:0.82rem;
+    color:#B9BFC6;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    text-align:center;
+  }
+  .closing .section-title{
+    max-width:640px;
+    margin:0 auto 20px;
+  }
+  .closing-sub{
+    color:var(--ink-soft);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:0.95rem;
+  }
+  .cta-box{
+    display:inline-block;
+    background:#fffdf8;
+    border:1px solid var(--line);
+    padding:36px 44px;
+    border-radius:4px;
+    box-shadow:0 20px 40px -24px rgba(31,43,56,0.3);
+  }
+  .cta-box p.lead{
+    font-family:var(--font-pen);
+    color:var(--red);
+    font-size:1.1rem;
+    margin-bottom:18px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--ink);
+    color:var(--paper);
+    padding:15px 40px;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+  }
+  .btn::after{
+    content:"";
+    position:absolute;
+    top:0;left:-100%;
+    width:100%;height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition:left .5s ease;
+  }
+  .btn:hover::after{left:100%;}
+  .closing-meta{
+    margin-top:22px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  footer{
+    padding:30px 0;
+    text-align:center;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+  footer .logo{font-size:1rem;}
+
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .value-grid{grid-template-columns:1fr;}
+    .flow-item{grid-template-columns:48px 1fr;}
+    .flow-step{font-size:1.4rem;}
+    .proof-card{padding:26px 20px;transform:rotate(0);}
+    .cta-box{padding:28px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">Kairo<span>s</span></div>
+    <div class="topbar-sub">Web制作 / システム開発</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">KAIROSからのご提案</div>
+    <h1>
+      <span class="mark">直す</span>のは文章だけじゃない。<br>
+      読む人の「安心」を、書き直します。
+    </h1>
+    <p class="hero-sub">
+      「zei119.co.jp」のランディングページ、拝見しました。<br>
+      <strong>文章の追加修正・画像の差し替え</strong>、Kairosが校正者のように一文一文に向き合い、
+      お見積りから納品までスピーディに対応いたします。
+    </p>
+
+    <div class="proof-card">
+      <p class="proof-line">
+        <span class="strike">税務のご相談はこちら</span>
+        <span class="fix">今すぐ、無料でご相談ください</span>
+      </p>
+      <p class="proof-line">
+        <span class="insert">△ 実績・お客様の声をここに追加</span>
+      </p>
+      <p class="proof-note">スマホ表示でのボタン位置も合わせて最適化します</p>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">UNDERSTANDING / 拝見しました</div>
+      <h2 class="section-title">このLPに必要なのは、<br class="sp-only">大改修ではなく「的確な朱入れ」だと感じました。</h2>
+    </div>
+    <div class="understand-grid">
+      <div>
+        <p class="understand-lead">
+          税務のご相談は、申し込む側にとって心理的なハードルが高いテーマです。
+          すでに公開されている御社のLPは土台として機能していますが、
+          言葉のニュアンスや画像の印象ひとつで、問い合わせへの踏み出しやすさは大きく変わります。
+          今回のご依頼は「文章の追加修正」「画像変更」とのことですが、
+          これは単なる差し替え作業ではなく、<strong>訪れた方の不安をどう解くか</strong>という編集作業だと捉えています。
+        </p>
+        <span class="url">対象ページ：zei119.co.jp/zeimu/sp/index.php（スマホ版）</span>
+      </div>
+      <div class="sticky-notes">
+        <div class="note" data-num="①">スマホ表示（sp版）前提のご依頼のため、文字量・改行位置・ボタン導線まで含めて調整が必要です。</div>
+        <div class="note" data-num="②">画像変更は「差し替え」だけでなく、ページ全体のトーン（信頼感）との整合性を見ながら選定します。</div>
+        <div class="note" data-num="③">単発のご依頼ながら、今後の継続的な更新も見据えた分かりやすい見積り・納品形式をご用意します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">WHAT WE DO / ご提供できること</div>
+      <h2 class="section-title">Kairosが担う、4つの「朱入れ」</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <h3>文章の追加・修正</h3>
+        <p>専門用語をやわらげ、不安を抱える読み手に寄り添う言葉へ。意味を変えずに「伝わる」文章に整えます。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <h3>画像の選定・差し替え</h3>
+        <p>サイト全体のトーンに合う画像をご提案。既存素材の調整・配置の見直しにも対応します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <h3>スマホ表示の最終確認</h3>
+        <p>sp版での崩れ・読みづらさを実機目線でチェックし、修正後も違和感のない表示に仕上げます。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">04</div>
+        <h3>柔軟なお見積り・継続対応</h3>
+        <p>単発のご依頼はもちろん、今後の更新を見据えた継続的なサポート体制もご提案可能です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">FLOW / 進め方</div>
+      <h2 class="section-title">ご相談から納品まで、最短数日</h2>
+    </div>
+    <div class="flow-list">
+      <div class="flow-item">
+        <div class="flow-step"></div>
+        <div class="flow-body">
+          <h4>ヒアリング・現状確認</h4>
+          <p>現在のLPを拝見し、修正したい箇所・ご希望のトーンについてヒアリングします。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step"></div>
+        <div class="flow-body">
+          <h4>修正範囲のご提案・お見積り</h4>
+          <p>修正箇所を具体的に洗い出し、作業内容に応じたお見積りを提示します。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step"></div>
+        <div class="flow-body">
+          <h4>文章・画像の修正作業</h4>
+          <p>ご指定の文章追加・修正、画像の選定と差し替えを行います。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step"></div>
+        <div class="flow-body">
+          <h4>確認・微調整</h4>
+          <p>修正後のページをご確認いただき、表現や表示崩れがあれば調整します。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step"></div>
+        <div class="flow-body">
+          <h4>納品・公開</h4>
+          <p>最終確認の上、ページを反映。必要に応じて継続的なご相談も承ります。</p>
+        </div>
+      </div>
+    </div>
+    <p class="flow-foot">※ 修正範囲により前後しますが、軽微な修正であれば数日以内の対応も可能です。</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="section-tag" style="text-align:center;">GET IN TOUCH</div>
+    <h2 class="section-title">まずは、気になる一文からで構いません。</h2>
+    <p class="closing-sub">
+      修正したい箇所が明確でなくても大丈夫です。LP全体を拝見した上で、
+      優先的に直すべき箇所をこちらからご提案することも可能です。
+    </p>
+    <div class="cta-box">
+      <p class="lead">→ お気軽にご相談ください</p>
+      <a href="#" class="btn">条件提示でお見積りをご提案する</a>
+      <p class="closing-meta">簡単な自己紹介・実績のご提示とあわせてご連絡いたします。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Kairos</div>
+    <p style="margin-top:6px;">Web制作・システム開発チーム</p>
+  </div>
+</footer>
+
+</body>
+</html>
